@@ -27,10 +27,6 @@ variable "engine_version" {
   description = "Versão da engine do banco de dados, exemplo PostgreSQL 16.9"
   type        = string
 }
-variable "parameter_group_name" {
-  description = "Parameter group customizado criado pela pipeline"
-  type        = string
-}
 variable "parameter_group_family" {
   description = "Familia do parameter group MySQL(mysql8.4), PostgreSQL(postgres16) "
   type        = string
