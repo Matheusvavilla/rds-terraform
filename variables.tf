@@ -19,7 +19,7 @@ variable "engine" {
   description = "Engine do banco de dados MySQL, PostgreSQL, Oracle, SQLServer..."
   type        = string
   validation {
-    condition     = contains(["mysql", "postgresql"], var.engine)
+    condition     = contains(["mysql", "postgres"], var.engine)
     error_message = "O valor da variável engine deve ser 'mysql' ou 'postgresql'."
   }
 }
@@ -27,6 +27,18 @@ variable "engine_version" {
   description = "Versão da engine do banco de dados, exemplo PostgreSQL 16.9"
   type        = string
 }
+
+variable "allow_major_version_upgrade" {
+  description = "Habiltiando possibilidade upgrade major version"
+  type        = bool
+  default     = true
+}
+variable "blue_green_update" {
+  description = "Deployment Blue/Green"
+  type = bool
+  default = false
+}
+
 variable "parameter_group_family" {
   description = "Familia do parameter group MySQL(mysql8.4), PostgreSQL(postgres16) "
   type        = string
@@ -50,7 +62,10 @@ variable "db_parameters" {
   }
 }
 
-
+#variable "major_engine_version" {
+#  description = "versão do banco de dados usado para option group"
+#  type = string
+#}
 
 variable "instance_class" {
   description = "Instance class do banco de dados, exemplo db.m6g.large"
@@ -60,6 +75,11 @@ variable "instance_class" {
 variable "storage_type" {
   description = "Tipo do storage podendo ser GP2, GP3, IO1, IO2"
   type        = string
+}
+variable "storage_encrypted" {
+  description = "Encriptografando disco para usar o Deploymente Blue/Green"
+  type = bool
+  default = true
 }
 variable "allocated_storage" {
   description = "Capacidade de armazenamento do storage"
@@ -71,6 +91,16 @@ variable "username" {
   description = "Nome do usuário master"
   type        = string
   default     = "dba"
+}
+variable "password" {
+  description = "Senha do usuário .username"
+  type        = string
+}
+
+variable "backup_retention_period" {
+  description = "Periodo de retenção do snapshot"
+  type        = number
+  default     = 0
 }
 
 variable "skip_final_snapshot" {
